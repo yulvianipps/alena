@@ -1,0 +1,852 @@
+/* ========================================
+   Sistem Transaksi ALENA — Brand Theme
+   Palet diambil dari logo: navy, olive green, abu-abu
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    /* Neutral base — navy dari logo */
+    --ink-900: #1B2A3A;
+    --ink-700: #3D4A57;
+    --ink-500: #6B7684;
+    --line: #E1E5E9;
+    --line-soft: #EEF1F3;
+    --paper: #F6F7F8;
+    --surface: #FFFFFF;
+
+    /* Primary accent — olive green dari logo */
+    --accent: #6F7F3D;
+    --accent-dark: #55622F;
+    --accent-soft: #EEF1E3;
+
+    /* Secondary accent — abu-abu dari logo (gantikan biru generik) */
+    --slate: #8B9298;
+    --slate-dark: #6B7278;
+    --slate-soft: #EEF0F1;
+
+    /* Status colors — fungsional, tetap beda dari warna brand */
+    --success: #6F7F3D;
+    --success-soft: #EEF1E3;
+    --danger: #A23B32;
+    --danger-soft: #FBEAE8;
+    --warning: #92650F;
+    --warning-soft: #FBF1DF;
+    --info: #6B7278;
+    --info-soft: #EEF0F1;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow-card: 0 1px 2px rgba(27, 42, 58, 0.05);
+    --shadow-hover: 0 4px 12px rgba(27, 42, 58, 0.08);
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+body {
+    background-color: var(--paper);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink-700);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink-900);
+    font-weight: 600;
+}
+
+/* ========================================
+   Navbar
+   ======================================== */
+.navbar {
+    background: var(--ink-900) !important;
+    box-shadow: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: #ffffff !important;
+}
+
+.navbar-brand i {
+    color: var(--accent);
+}
+
+.navbar-logo {
+    background: #FFFFFF;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.navbar-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+}
+
+.nav-link {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.72) !important;
+    transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    position: relative;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: -14px;
+    height: 2px;
+    background: var(--accent);
+}
+
+/* ========================================
+   Container
+   ======================================== */
+.container-main {
+    margin: 32px auto;
+    max-width: 1400px;
+    padding: 0 20px;
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+.card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 24px;
+    background: var(--surface);
+}
+
+.card-header {
+    background: var(--surface);
+    color: var(--ink-900);
+    padding: 18px 22px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+}
+
+.card-header h4, .card-header h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-header i {
+    color: var(--accent);
+}
+
+.card-body {
+    padding: 22px;
+}
+
+/* ========================================
+   Filter Tabs
+   ======================================== */
+.filter-tabs {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    gap: 4px;
+    justify-content: flex-start;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--ink-500);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-btn:hover {
+    background: var(--paper);
+    color: var(--ink-900);
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* ========================================
+   Stats Cards
+   ======================================== */
+.stats-card {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px;
+    color: var(--ink-900);
+    background: var(--surface);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.stats-card-primary { border-left-color: var(--ink-700); }
+.stats-card-success { border-left-color: var(--success); }
+.stats-card-warning { border-left-color: var(--warning); }
+.stats-card-info { border-left-color: var(--slate); }
+.stats-card-danger { border-left-color: var(--danger); }
+
+.stats-icon {
+    font-size: 1.3rem;
+    opacity: 0.85;
+    margin-bottom: 12px;
+    color: var(--ink-500);
+}
+
+.stats-card-primary .stats-icon { color: var(--ink-700); }
+.stats-card-success .stats-icon { color: var(--success); }
+.stats-card-warning .stats-icon { color: var(--warning); }
+.stats-card-info .stats-icon { color: var(--slate-dark); }
+.stats-card-danger .stats-icon { color: var(--danger); }
+
+.stats-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin: 4px 0;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-label {
+    font-size: 0.85rem;
+    color: var(--ink-500);
+    font-weight: 500;
+}
+
+.period-label {
+    display: inline-block;
+    background: var(--paper);
+    color: var(--ink-500);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    margin-left: 8px;
+    font-weight: 500;
+}
+
+/* ========================================
+   Stats Box (for Laporan)
+   ======================================== */
+.stat-box {
+    background: var(--surface);
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ink-700);
+    margin-bottom: 20px;
+}
+
+.stat-box .stat-label {
+    font-size: 0.82rem;
+    color: var(--ink-500);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.stat-box .stat-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink-900);
+    font-variant-numeric: tabular-nums;
+}
+
+.laporan-stat-laba {
+    border-left-color: var(--success);
+}
+
+.laporan-stat-laba .stat-value {
+    color: var(--success);
+}
+
+/* ========================================
+   Filter Section (for Laporan)
+   ======================================== */
+.filter-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-card);
+}
+
+.quick-filter {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.quick-filter-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    color: var(--ink-700);
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+
+.quick-filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.quick-filter-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* ========================================
+   Forms
+   ======================================== */
+.form-label {
+    font-weight: 500;
+    color: var(--ink-700);
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.form-control, .form-select {
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    transition: all 0.15s ease;
+    font-size: 0.92rem;
+    color: var(--ink-900);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.btn-submit {
+    background: var(--accent);
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.15s ease;
+    color: white;
+}
+
+.btn-submit:hover {
+    background: var(--accent-dark);
+    color: white;
+}
+
+.btn-cancel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.15s ease;
+    color: var(--ink-700);
+}
+
+.btn-cancel:hover {
+    background: var(--paper);
+    border-color: var(--ink-500);
+    color: var(--ink-900);
+}
+
+.btn-action {
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    margin: 0 2px;
+}
+
+.btn-edit {
+    background: var(--slate-soft);
+    color: var(--slate-dark);
+}
+
+.btn-edit:hover {
+    background: var(--slate-dark);
+    color: white;
+}
+
+.btn-delete {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.btn-delete:hover {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-export {
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    margin: 0 4px;
+}
+
+.btn-excel {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.btn-excel:hover {
+    background: var(--success);
+    color: white;
+}
+
+.btn-pdf {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.btn-pdf:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* ========================================
+   Tables
+   ======================================== */
+.table {
+    margin-bottom: 0;
+    font-size: 0.88rem;
+}
+
+.table thead {
+    background: var(--ink-900);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 13px 12px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+    color: rgba(255,255,255,0.85);
+}
+
+.table tbody tr {
+    transition: background-color 0.1s ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--paper);
+}
+
+.table tbody td {
+    padding: 13px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line-soft);
+    white-space: nowrap;
+    color: var(--ink-700);
+}
+
+.table tfoot {
+    background-color: var(--paper);
+    font-weight: 700;
+}
+
+.table tfoot td {
+    padding: 13px 12px;
+    border-top: 2px solid var(--line);
+    color: var(--ink-900);
+}
+
+.table .text-end {
+    text-align: right !important;
+}
+
+.table .text-center {
+    text-align: center !important;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: var(--paper);
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-500);
+}
+
+/* ========================================
+   Badges
+   ======================================== */
+.badge-laba {
+    background: var(--success-soft);
+    color: var(--accent-dark);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.badge-rugi {
+    background: var(--danger-soft);
+    color: var(--danger);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.badge-profit {
+    background: var(--success-soft);
+    color: var(--accent-dark);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   Charts
+   ======================================== */
+.chart-container {
+    position: relative;
+    height: 350px;
+    padding: 10px;
+}
+
+/* ========================================
+   Empty State
+   ======================================== */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-500);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    opacity: 0.25;
+    margin-bottom: 16px;
+    color: var(--ink-500);
+}
+
+.empty-state h5 {
+    color: var(--ink-700);
+    font-size: 1rem;
+}
+
+/* ========================================
+   Product Ranking
+   ======================================== */
+.product-rank {
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.product-rank:hover {
+    background: var(--line-soft);
+}
+
+.rank-number {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 14px;
+    min-width: 34px;
+    font-variant-numeric: tabular-nums;
+}
+
+.rank-info {
+    flex: 1;
+}
+
+.rank-name {
+    font-weight: 600;
+    color: var(--ink-900);
+    font-size: 0.92rem;
+}
+
+.rank-detail {
+    font-size: 0.8rem;
+    color: var(--ink-500);
+    margin-top: 2px;
+}
+
+/* ========================================
+   Breadcrumb
+   ======================================== */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+}
+
+.breadcrumb-item a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb-item.active {
+    color: var(--ink-500);
+}
+
+/* ========================================
+   Info Box
+   ======================================== */
+.info-box {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    color: var(--ink-700);
+    font-size: 0.9rem;
+}
+
+.info-box i {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+/* ========================================
+   Product Info
+   ======================================== */
+.product-info {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background-color: var(--paper);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent);
+    font-size: 0.88rem;
+}
+
+/* ========================================
+   Calculation Preview
+   ======================================== */
+.calculation-preview {
+    background: var(--paper);
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    margin-top: 20px;
+    border: 1px solid var(--line);
+}
+
+.calculation-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 0.9rem;
+    color: var(--ink-700);
+}
+
+.calculation-row:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.05rem;
+    padding-top: 12px;
+}
+
+/* ========================================
+   Edit Mode Indicator
+   ======================================== */
+.edit-mode-indicator {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.edit-mode-indicator .btn-light {
+    background: white;
+    border: 1px solid var(--line);
+    color: var(--ink-700);
+}
+
+/* ========================================
+   Profit Margin
+   ======================================== */
+.profit-margin {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ========================================
+   Alerts (Bootstrap override, for consistency)
+   ======================================== */
+.alert {
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background: var(--success-soft);
+    color: var(--accent-dark);
+    border-color: var(--success);
+}
+
+.alert-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.alert-warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+    border-color: var(--warning);
+}
+
+.alert-info {
+    background: var(--info-soft);
+    color: var(--info);
+    border-color: var(--info);
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 0.95rem;
+    }
+
+    .navbar-logo {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 400px) {
+    .navbar-brand-text {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-value {
+        font-size: 1.35rem;
+    }
+
+    .table {
+        font-size: 0.82rem;
+    }
+
+    .filter-tabs {
+        flex-direction: column;
+    }
+
+    .filter-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .quick-filter {
+        flex-direction: column;
+    }
+
+    .quick-filter-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-export {
+        flex: 1;
+        margin: 4px 0;
+    }
+}
