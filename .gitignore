@@ -1,0 +1,6 @@
+/vendor/
+/tmp_sessions/
+error.log
+error_log
+.DS_Store
+composer.phar
